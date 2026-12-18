@@ -1,0 +1,34 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        $tableName = (string) config('filament-redirects.table', 'redirects');
+
+        if (Schema::hasTable($tableName)) {
+            return;
+        }
+
+        Schema::create($tableName, function (Blueprint $table): void {
+            $table->id();
+            $table->string('from_path', 255)->unique();
+            $table->string('to_path', 2048)->nullable();
+            $table->unsignedSmallInteger('status_code')->default(301);
+            $table->nullableMorphs('source');
+            $table->unsignedBigInteger('hits')->default(0);
+            $table->timestamp('last_hit_at')->nullable();
+            $table->string('created_by', 64)->nullable();
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists((string) config('filament-redirects.table', 'redirects'));
+    }
+};
