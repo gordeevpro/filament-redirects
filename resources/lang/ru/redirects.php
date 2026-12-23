@@ -8,8 +8,10 @@ return [
     'fields' => [
         'from' => 'Старый адрес',
         'from_help' => 'Относительный путь на сайте, например /staryi-adres',
+        'from_placeholder' => '/staryi-adres',
         'to' => 'Новый адрес',
         'to_help' => 'Путь (/novyi-adres) или полная ссылка (https://example.ru).',
+        'to_placeholder' => '/novyi-adres',
         'status_code' => 'Код ответа',
         'hits' => 'Переходы',
         'created_at' => 'Создано',

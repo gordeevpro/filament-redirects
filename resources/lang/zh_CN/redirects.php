@@ -8,8 +8,10 @@ return [
     'fields' => [
         'from' => '来源路径',
         'from_help' => '站点相对路径，例如 /old-page',
+        'from_placeholder' => '/old-page',
         'to' => '目标路径或链接',
         'to_help' => '相对路径（/new-page）或完整链接（https://example.com）。',
+        'to_placeholder' => '/new-page',
         'status_code' => 'HTTP 状态码',
         'hits' => '命中次数',
         'created_at' => '创建时间',

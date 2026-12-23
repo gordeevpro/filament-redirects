@@ -8,8 +8,10 @@ return [
     'fields' => [
         'from' => 'From path',
         'from_help' => 'Relative path on your site, e.g. /old-page',
+        'from_placeholder' => '/old-page',
         'to' => 'Target URL or path',
         'to_help' => 'Relative path (/new-page) or full URL (https://example.com).',
+        'to_placeholder' => '/new-page',
         'status_code' => 'HTTP status',
         'hits' => 'Hits',
         'created_at' => 'Created',
